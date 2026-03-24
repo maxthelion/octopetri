@@ -1,0 +1,4 @@
+node_modules/
+.petri/baseline/
+.petri/evidence/
+.petri/state/

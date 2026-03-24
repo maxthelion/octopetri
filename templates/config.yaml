@@ -1,0 +1,28 @@
+# octopetri configuration
+# See https://github.com/maxthelion/octopetri for documentation
+
+# Fraction of hypothesise ticks that try something deliberately unconventional
+# (different approach, wild parameter swing, revert to earlier strategy).
+# The rest mutate incrementally from the current best.
+explorationBudget: 0.2
+
+# How much a tier 2 metric can regress before automatic rejection (as fraction).
+regressionThreshold: 0.2
+
+# Standard inputs for reproducible comparisons.
+# Each entry is passed to your render/test command for baseline and evidence.
+standardInputs: []
+
+# Directory containing custom action modules (relative to project root).
+# Each file should export an async run(root, state) function.
+# File names map to action names: hypothesise.js → "hypothesise" action.
+# If null, only built-in actions are available.
+actionsDir: null
+
+# Tier 2 heuristic metrics to track.
+# Each entry: { name, command, extract, threshold }
+#   name: metric label
+#   command: shell command to compute (receives standard input as $1)
+#   extract: jq-style path or regex to pull the number from output
+#   threshold: minimum acceptable value (below = reject)
+tier2Metrics: []

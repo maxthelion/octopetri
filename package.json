@@ -1,0 +1,31 @@
+{
+  "name": "octopetri",
+  "version": "0.1.0",
+  "description": "Darwinian experiment evolution via behaviour trees and filesystem state",
+  "type": "module",
+  "bin": {
+    "octopetri": "./bin/octopetri.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./tree": "./src/tree/evaluate.js",
+    "./state": "./src/state/world.js",
+    "./tick": "./src/tick.js"
+  },
+  "scripts": {
+    "tick": "node bin/octopetri.js tick",
+    "init": "node bin/octopetri.js init",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
